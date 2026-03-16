@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Order</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      position: relative;
+      background: url('https://www.shutterstock.com/image-photo/defocused-background-cozy-coffee-shop-600nw-2586235615.jpg') no-repeat center center/cover;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+    .order-form {
+      position: relative;
+      background: rgba(196, 154, 108, 0.95);
+      padding: 50px 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      animation: slideIn 1.2s ease forwards;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .order-form h2 {
+      margin-bottom: 25px;
+      color: #fff4e6;
+      font-size: 2rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .order-form label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .order-form input,
+    .order-form select,
+    .order-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      border-radius: 8px;
+    }
+    .order-form input:focus,
+    .order-form select:focus,
+    .order-form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 12px rgba(255,255,255,0.5);
+    }
+    .order-form textarea {
+      resize: none;
+      height: 90px;
+    }
+    .order-form button {
+      margin-top: 20px;
+      padding: 14px 0;
+      width: 70%;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      background: #6b3e26;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+    .order-form button:hover {
+      background: #52301d;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Button/link outside form -->
+  <a href="animationform.html" class="btn">Go to Animation Form</a>
+
+  <section class="order-form">
+    <h2>Order Your Coffee</h2>
+    <form action="#" method="post">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Your Name" required>
+
+      <label for="coffee">Select Coffee</label>
+      <select name="coffee" id="coffee" required>
+        <option value="">--Choose Coffee--</option>
+        <option value="espresso">Espresso</option>
+        <option value="latte">Latte</option>
+        <option value="cappuccino">Cappuccino</option>
+        <option value="americano">Americano</option>
+        <option value="cold-coffee">Cold Coffee</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+      <label for="notes">Special Notes</label>
+      <textarea name="notes" id="notes" placeholder="Any special requirements?"></textarea> 
+
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+</body>
+</html>
